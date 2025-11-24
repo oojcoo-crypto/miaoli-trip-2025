@@ -15,27 +15,36 @@
             --warning-color: #D9534F;
         }
 
+        /* 全域設定 */
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
         }
 
+        /* 【關鍵 4】圖片安全網：防止圖片撐破手機螢幕 */
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block; /* 消除圖片底部潛在空隙 */
+        }
+
         body {
-            font-family: "Helvetica Neue", Helvetica, Arial, "PingFang TC", "Heiti TC", "Microsoft JhengHei", sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol"; /* 使用系統原生字體，手機上讀取更快更清晰 */
             background-color: var(--bg-color);
             color: var(--text-color);
             line-height: 1.6;
+            -webkit-font-smoothing: antialiased; /* 讓 iOS 字體更平滑 */
         }
 
         /* 置頂導覽列 */
         nav {
             position: sticky;
             top: 0;
-            background-color: rgba(255, 255, 255, 0.95);
+            background-color: rgba(255, 255, 255, 0.98); /* 提高一點不透明度 */
             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
             z-index: 1000;
-            padding: 15px 0;
+            padding: 10px 0; /* 手機版稍微縮減高度 */
             backdrop-filter: blur(10px);
         }
 
@@ -43,19 +52,21 @@
             max-width: 1000px;
             margin: 0 auto;
             display: flex;
-            justify-content: space-around;
+            justify-content: center; /* 手機版置中 */
             align-items: center;
+            flex-wrap: wrap; /* 防止小螢幕按鈕換行跑版 */
         }
 
         .nav-links a {
             text-decoration: none;
             color: var(--text-color);
             font-weight: bold;
-            margin: 0 15px;
-            padding: 8px 15px;
+            margin: 5px 8px; /* 調整手機版按鈕間距 */
+            padding: 6px 12px; /* 調整手機版按鈕大小 */
             border-radius: 20px;
             transition: all 0.3s;
-            font-size: 1rem;
+            font-size: 0.95rem; /* 手機版字體稍微調整 */
+            white-space: nowrap; /* 防止文字換行 */
         }
 
         .nav-links a:hover, .nav-links a.active {
@@ -66,19 +77,19 @@
         /* 頁首 Hero Section */
         header {
             text-align: center;
-            padding: 60px 20px;
+            padding: 50px 20px;
             background: linear-gradient(135deg, #DAD7CD 0%, #A3B18A 100%);
             color: var(--text-color);
-            margin-bottom: 20px;
+            margin-bottom: 30px;
         }
 
         header h1 {
-            font-size: 2.5rem;
+            font-size: 2rem; /* 手機版標題大小 */
             margin-bottom: 10px;
         }
 
         header p {
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             opacity: 0.9;
         }
 
@@ -86,68 +97,75 @@
         .container {
             max-width: 1000px;
             margin: 0 auto;
-            padding: 0 20px;
+            /* 【關鍵 5】彈性間距：確保手機兩側有留白，不會貼邊 */
+            padding: 0 16px; 
         }
 
         /* 行程區塊 */
         .day-section {
-            margin-bottom: 60px;
-            scroll-margin-top: 100px; /* 讓錨點定位不會被導覽列擋住 */
+            margin-bottom: 50px;
+            scroll-margin-top: 80px; /* 配合導覽列高度調整 */
         }
 
         .day-header {
             display: flex;
-            align-items: center;
-            margin-bottom: 30px;
+            align-items: flex-start; /* 手機版標題如果換行，對齊上方 */
+            margin-bottom: 25px;
             border-bottom: 3px solid var(--primary-color);
             padding-bottom: 10px;
+            flex-wrap: wrap; /* 允許小螢幕換行 */
         }
 
         .day-badge {
             background-color: var(--primary-color);
             color: white;
-            padding: 5px 15px;
+            padding: 4px 12px;
             border-radius: 5px;
             font-weight: bold;
-            margin-right: 15px;
-            font-size: 1.1rem;
+            margin-right: 12px;
+            font-size: 1rem;
+            white-space: nowrap;
         }
 
         .day-title {
-            font-size: 1.5rem;
+            font-size: 1.35rem;
             font-weight: bold;
+            line-height: 1.4;
         }
 
-        /* 卡片式佈局 */
+        /* 卡片式佈局 - 【關鍵 2】行動優先設計 */
         .timeline {
             display: grid;
-            grid-template-columns: 1fr;
-            gap: 30px;
+            grid-template-columns: 1fr; /* 預設單欄，適合手機 */
+            gap: 25px;
         }
 
         .card {
             background: white;
             border-radius: 15px;
             overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
             display: flex;
-            flex-direction: column; /* 手機版預設垂直排列 */
+            flex-direction: column; /* 【關鍵 2】預設垂直排列 (圖片在上，文字在下) */
             transition: transform 0.3s;
         }
 
-        .card:hover {
-            transform: translateY(-5px);
+        /* 移除手機版的 hover 上浮效果，避免觸控時感到怪異 */
+        @media (hover: hover) {
+            .card:hover {
+                transform: translateY(-5px);
+            }
         }
 
         .card-img {
             width: 100%;
-            height: 250px;
+            height: 220px; /* 手機版圖片高度 */
             object-fit: cover;
             background-color: #eee;
         }
 
         .card-content {
-            padding: 25px;
+            padding: 20px; /* 手機版內距 */
             flex: 1;
         }
 
@@ -161,26 +179,35 @@
 
         .card h3 {
             margin-bottom: 10px;
-            font-size: 1.4rem;
+            font-size: 1.3rem;
             display: flex;
             align-items: center;
-            gap: 10px;
+            flex-wrap: wrap; /* 允許標題過長時換行 */
+            gap: 8px;
+            line-height: 1.4;
         }
 
         .card p {
-            color: #666;
+            color: #555;
             font-size: 1rem;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
+            line-height: 1.7;
         }
 
         .highlight {
-            background-color: #FFF3CD;
-            padding: 10px;
+            background-color: #FFF8E1; /* 稍微柔和一點的黃色 */
+            padding: 12px;
             border-left: 4px solid var(--warning-color);
             color: #856404;
             font-size: 0.95rem;
-            margin-top: 10px;
+            margin-top: 12px;
             border-radius: 4px;
+        }
+
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap; /* 允許標籤換行 */
+            gap: 8px; /* 標籤之間的間距 */
         }
 
         .tag {
@@ -190,32 +217,45 @@
             border-radius: 15px;
             font-size: 0.8rem;
             color: #666;
-            margin-right: 5px;
+            /* margin-right: 5px;  移除這個，改用 gap */
         }
 
         footer {
             text-align: center;
-            padding: 40px;
+            padding: 30px 20px;
             background-color: var(--text-color);
-            color: white;
-            margin-top: 50px;
+            color: rgba(255,255,255,0.8);
+            margin-top: 40px;
+            font-size: 0.9rem;
         }
 
-        /* 電腦版 RWD */
+        /* =========================================
+           【關鍵 3】電腦版/平板版 RWD 調整 (大於 768px 時觸發)
+           ========================================= */
         @media (min-width: 768px) {
+            nav { padding: 15px 0; }
+            .nav-links a { margin: 0 15px; padding: 8px 15px; font-size: 1rem; }
+            header { padding: 70px 20px; }
+            header h1 { font-size: 3rem; }
+            .container { padding: 0 20px; }
+            .day-header { margin-bottom: 35px; align-items: center; }
+            .day-badge { font-size: 1.2rem; padding: 5px 15px; margin-right: 20px;}
+            .day-title { font-size: 1.7rem; }
+            
+            /* 卡片改為橫向排列 */
             .card {
-                flex-direction: row;
+                flex-direction: row; 
                 align-items: stretch;
             }
             
             .card-img {
-                width: 40%;
-                height: auto;
+                width: 40%; /* 圖片佔左邊 40% */
+                height: auto; /* 高度自動適應 */
+                min-height: 280px; /* 設定最小高度 */
             }
-
-            header h1 {
-                font-size: 3.5rem;
-            }
+            
+            .card-content { padding: 28px; }
+            .card h3 { font-size: 1.5rem; }
         }
         
         /* 平滑捲動 */
@@ -256,7 +296,9 @@
                         <span class="card-time">上午</span>
                         <h3><i class="fas fa-car"></i> 台北南下出發</h3>
                         <p>集合準備出發，沿途欣賞國道風光，前往苗栗南庄。</p>
-                        <div class="tag">交通</div>
+                        <div class="tags-container">
+                            <div class="tag">交通</div>
+                        </div>
                     </div>
                 </div>
 
@@ -266,8 +308,10 @@
                         <span class="card-time">午餐 & 下午</span>
                         <h3><i class="fas fa-tree"></i> 蘇維拉莊園</h3>
                         <p>彷彿走進精靈童話世界，擁有蘑菇屋與超長溜滑梯。在此享用午餐，俯瞰南庄美景。</p>
-                        <div class="tag">景觀餐廳</div>
-                        <div class="tag">親子</div>
+                        <div class="tags-container">
+                            <div class="tag">景觀餐廳</div>
+                            <div class="tag">親子</div>
+                        </div>
                     </div>
                 </div>
 
@@ -277,8 +321,10 @@
                         <span class="card-time">傍晚 & 住宿</span>
                         <h3><i class="fas fa-campground"></i> 逗點露營區</h3>
                         <p>五星級豪華露營體驗，享受戶外氛圍與舒適住宿。晚餐可於營區內安排或享用設施。</p>
-                        <div class="tag">豪華露營</div>
-                        <div class="tag">住宿</div>
+                        <div class="tags-container">
+                            <div class="tag">豪華露營</div>
+                            <div class="tag">住宿</div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -297,7 +343,9 @@
                         <span class="card-time">早晨</span>
                         <h3><i class="fas fa-coffee"></i> 營區早餐</h3>
                         <p>在清新的晨光中享用早餐，享受營區最後的悠閒時光後退房。</p>
-                        <div class="tag">美食</div>
+                        <div class="tags-container">
+                            <div class="tag">美食</div>
+                        </div>
                     </div>
                 </div>
 
@@ -307,8 +355,10 @@
                         <span class="card-time">午餐</span>
                         <h3><i class="fas fa-gopuram"></i> 白沙屯拱天宮</h3>
                         <p>參拜著名的粉紅超跑媽祖，祈求平安。午餐可於廟口老街享用在地小吃。</p>
-                        <div class="tag">文化</div>
-                        <div class="tag">老街美食</div>
+                        <div class="tags-container">
+                            <div class="tag">文化</div>
+                            <div class="tag">老街美食</div>
+                        </div>
                     </div>
                 </div>
 
@@ -318,8 +368,10 @@
                         <span class="card-time">下午 & 住宿</span>
                         <h3><i class="fas fa-cow"></i> 飛牛牧場</h3>
                         <p>在廣闊的草原奔跑，體驗餵牛、擠牛奶樂趣。晚上直接入住牧場，享受寧靜夜色。</p>
-                        <div class="tag">生態</div>
-                        <div class="tag">住宿</div>
+                        <div class="tags-container">
+                            <div class="tag">生態</div>
+                            <div class="tag">住宿</div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -338,7 +390,9 @@
                         <span class="card-time">早晨</span>
                         <h3><i class="fas fa-mug-hot"></i> 牧場活力早餐</h3>
                         <p>享用新鮮乳製品早餐，呼吸新鮮空氣後整裝出發。</p>
-                        <div class="tag">美食</div>
+                        <div class="tags-container">
+                            <div class="tag">美食</div>
+                        </div>
                     </div>
                 </div>
 
@@ -354,8 +408,10 @@
                             <br>1. 必須在 <strong>11:00 前</strong> 完成領票。
                             <br>2. 路線包含：搭小火車至勝興車站（停留約40分鐘）。
                         </div>
-                        <div class="tag">歷史古蹟</div>
-                        <div class="tag">必玩</div>
+                        <div class="tags-container">
+                            <div class="tag">歷史古蹟</div>
+                            <div class="tag">必玩</div>
+                        </div>
                     </div>
                 </div>
 
@@ -365,8 +421,10 @@
                         <span class="card-time">下午</span>
                         <h3><i class="fas fa-camera"></i> 莫內祕密花園</h3>
                         <p>專為攝影打造的夢幻莊園，有多個異國風情場景，是旅程完美的壓軸打卡點。</p>
-                        <div class="tag">攝影</div>
-                        <div class="tag">網美景點</div>
+                        <div class="tags-container">
+                            <div class="tag">攝影</div>
+                            <div class="tag">網美景點</div>
+                        </div>
                     </div>
                 </div>
 
